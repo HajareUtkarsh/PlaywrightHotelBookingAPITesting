@@ -5,7 +5,7 @@ test.use({
     baseURL: process.env.BASE_URL || 'https://restful-booker.herokuapp.com/',
 });
 
-test('Create a new booking', async ({ request }) => {
+test('Create a new booking', { tag: ['@smoke'] }, async ({ request }) => {
     // Validate the booking dates
     const { checkin, checkout } = postApiRequest.bookingdates;
     expect(new Date(checkin) < new Date(checkout)).toBe(true);
